@@ -477,18 +477,20 @@ func processPools(pools []Pool) ([]Pool, error) {
 
 var reVersion = regexp.MustCompile(`^[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?$`)
 
+const fixPrefix = "v1.20.2-CORE-14849-fix-v2"
+
 func softwareVersion() string {
 	info, ok := debug.ReadBuildInfo()
 	if ok {
 		for _, dep := range info.Deps {
 			if dep.Path == "github.com/twmb/franz-go" {
 				if reVersion.MatchString(dep.Version) {
-					return dep.Version
+					return fixPrefix + "," + dep.Version
 				}
 			}
 		}
 	}
-	return "unknown"
+	return fixPrefix + ",unknown"
 }
 
 func defaultCfg() cfg {
